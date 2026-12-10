@@ -24,6 +24,30 @@
           "value": "本题考察达到量子费舍尔信息的测量能否和初态及相位生成元同属一个 Kirkwood–Dirac 实扇区。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero QFI the exclusion is untriggered. For singular states the kernel block may vary among Hermitian SLDs, while the trace QFI is independent of that choice by Appendix E.",
+        "correspondence": {
+          "conclusion": "An SLD exists at zero phase, and every such SLD yielding nonzero QFI lies outside the KD-real sector for the same bases.",
+          "correspondence": "Unitary columns present the bases. Conjugate-transpose products give the symbol denominator and numerator, imaginary parts test reality, and the matrix SLD and trace formulas preserve the paper’s tangent sign and QFI normalization.",
+          "definitions": "Definition 5.2 and Lemma 5.1(i) fix complementarity. The left operator symbol precedes (5.9) and the Hermitian sector is given in (6.18)–(6.19). Equation (6.1), (6.28) and Appendix E give the SLD and QFI conventions.",
+          "hypotheses": "The bases are complementary in a positive finite dimension. The initial state is positive semidefinite of trace one, the generator is Hermitian, and both lie in the common KD-real sector.",
+          "reviewer": "site-review-wP0aqV2g3j8ay2KeTwX_8DW9HgSIbMuiuQPL0Z8Tb-0",
+          "scope": "This records the full unnumbered conjecture on p. 43, including mixed and singular states. The pure-state theorem and restricted mixed-state results retain their separate hypotheses and credit.",
+          "source_statement": "arXiv:2511.01996v2 §6.3, p. 43, after (6.23) and before Lemma 6.4, with the mixed-state question restated on p. 45."
+        },
+        "dependencies": "The frozen target imports Mathlib. The separate proof wrapper cites the TrureTuring result fixed at 60e05b8f00446405fcf3d4251896a4c004852ef7 and uses the source trace QFI convention.",
+        "domains": "The target ranges over arbitrary positive finite dimensions, ordered complementary orthonormal bases, matrices over the complex field, and arbitrary density ranks.",
+        "evidence": {
+          "audit_sha256": "3969226e15789f607d2adb1b3362e027126e6782d93faccfbbaf2f2fc4cc38b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a912022cac821d5b8762c2b6cd9d7143656e0708d8ffa9b45c4d04afc4dac7a0"
+        },
+        "nonvacuity": "Appendix E ensures the SLD equation is solvable. The fixed upstream witness realizes complementary bases and a KD-real pair with nonzero QFI in dimension nine.",
+        "preparer": "site-publication-de54c4a8541daf110457ef952c13cc8e15423698",
+        "reviewer": "site-review-wP0aqV2g3j8ay2KeTwX_8DW9HgSIbMuiuQPL0Z8Tb-0",
+        "source_sha256": "877f4b9bfab60231fe611efcb59d22f223fb47040f056da84a06c1e143eda23e",
+        "target_digest": "79eff63f8f3f0a4d64ccdf840224a46f8bd080f8f1726890e59c65eae68449f8"
+      },
       "source": {
         "authors": [
           "Matéo Spriet",
@@ -37,7 +61,7 @@
         "revision": "de54c4a8541daf110457ef952c13cc8e15423698",
         "sha256": "877f4b9bfab60231fe611efcb59d22f223fb47040f056da84a06c1e143eda23e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79eff63f8f3f0a4d64ccdf840224a46f8bd080f8f1726890e59c65eae68449f8"
     }
   }
