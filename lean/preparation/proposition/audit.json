@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one remains in the domain. There all operators commute, so Lemma 6.4 makes the nonzero-QFI premise false while SLD existence still applies.",
+      "clause": "dimension-and-bases",
+      "conclusion": "The SLD existence and exclusion assertions are required uniformly for all such choices once the remaining hypotheses hold.",
+      "definitions": "The columns of a complex unitary matrix form an ordered orthonormal basis. Conversely, placing any ordered orthonormal basis in columns produces such a matrix.",
+      "dependencies": "Lean uses complex matrices indexed by Fin d and the Mathlib unitary group. The paper supplies the CSCO setting in §5.1 and finite-dimensional scope in §7.",
+      "hypotheses": "The state has trace one, which already excludes dimension zero. The choice of coordinates and the indexing change from 1 through d to Fin d impose no additional condition.",
+      "nonvacuity": "The hypotheses admit positive dimensions and complementary bases. The fixed TrureTuring result instantiates the entire input at dimension nine.",
+      "quantifiers": "The source fixes a finite-dimensional complex Hilbert space and the codification ranges over every positive dimension and every ordered pair of orthonormal bases.",
+      "scope_and_credit": "The ordered bases present the joint eigenbases of the two CSCO in Spriet, Langrenez, Brummelhuis and De Bièvre. Their eigenvalue labels do not enter the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair with even one zero overlap lies outside the complementary setting in Definition 5.2. Phase changes of basis vectors preserve the nonzero condition.",
+      "clause": "complementary-overlaps",
+      "conclusion": "The hypothesis makes every left KD symbol denominator nonzero, so the inverse-overlap product is the stated quotient.",
+      "definitions": "An entry of the conjugate transpose of A multiplied by B is the Hermitian inner product of a column of A with a column of B.",
+      "dependencies": "The match uses the matrix conjugate transpose and complex multiplication in Target.lean with the nonzero-overlap entry test from Lemma 5.1(i).",
+      "hypotheses": "Definition 5.2 and Lemma 5.1(i) require each overlap to be nonzero. The magnitude of a nonzero overlap is unrestricted.",
+      "nonvacuity": "The fixed dimension-nine counterexample supplies a pair of bases with a certified nonzero overlap at every index.",
+      "quantifiers": "All pairs of indices satisfy the overlap condition after the two bases have been chosen. Lean binds both indices universally before the density and generator are introduced.",
+      "scope_and_credit": "Complementarity here follows the authors’ own Definition 5.2, which allows all nonzero overlaps and places no equal-magnitude condition on the overlaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero symbol entry is real and is allowed. KD reality imposes no sign condition on the symbol, including when the operator is a density matrix.",
+      "clause": "hermitian-kd-reality",
+      "conclusion": "Lean tests the imaginary part of the inverse-overlap product at every entry. Equations (6.18) and (6.19) give the same Hermitian sector for either symbol convention.",
+      "definitions": "Section 5.1 defines the left symbol as the matrix coefficient divided by the overlap. Section 6.3 defines the real sector by zero imaginary part and Hermiticity.",
+      "dependencies": "The quotient is the left observable symbol displayed before (5.9). The target uses complex imaginary parts and the Mathlib Hermitian matrix predicate.",
+      "hypotheses": "The complementary hypothesis licenses division. Hermiticity is a conjunct of IsKDReal as required for membership in the paper’s Hermitian sector.",
+      "nonvacuity": "The fixed counterexample has real symbols for its state, generator and SLD, meeting this predicate on the same complementary bases throughout.",
+      "quantifiers": "For each Hermitian operator and each pair of basis indices, the symbol entry must be real. The same fixed bases apply to the state, generator and SLD.",
+      "scope_and_credit": "The definition follows Spriet and coauthors in §§5.1 and 6.3. Its application to the dimension-nine counterexample is credited separately to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness admits singular and pure states as well as faithful states. Positive diagonal probabilities in a particular measurement basis are unnecessary here.",
+      "clause": "density-and-generator",
+      "conclusion": "For each input passing those hypotheses, the conclusion asserts an SLD exists and imposes the exclusion on each Hermitian SLD of nonzero QFI.",
+      "definitions": "A density operator is positive semidefinite with complex matrix trace one. IsKDReal includes the Hermitian condition for both the state and the observable X.",
+      "dependencies": "Target.lean uses Matrix.PosSemidef and Matrix.trace. The source uses density operators in (6.1) and states the conjecture for a KD-real state and generator.",
+      "hypotheses": "The two IsKDReal premises constrain the state and the generator on the same pair of bases. There is no invertibility or diagonalization premise.",
+      "nonvacuity": "The cited refutation uses a positive definite trace-one state and a Hermitian generator. The archived witness enters the same general density domain.",
+      "quantifiers": "After fixing the bases, the target ranges over every matrix pair, with its density and KD reality hypotheses checked for that same pair.",
+      "scope_and_credit": "The extra assumptions of Proposition 6.5 and the two examples on pp. 44–45 belong to those partial results. The unnumbered conjecture has the general density domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If ρ and X commute, the tangent vanishes and L equal to zero is a solution. The equation remains well-defined for singular states and kernel blocks.",
+      "clause": "unitary-tangent-and-sld",
+      "conclusion": "The target writes the tangent on the left of equality and the half-anticommutator on the right. Swapping the two equality sides preserves the sign of the tangent.",
+      "definitions": "Under the unitary flow (6.1), the zero-phase tangent is minus i times the commutator of X with ρ. Appendix E identifies it with half the anticommutator of L and ρ.",
+      "dependencies": "Equations (6.1) and (6.28) and Appendix E give the flow and SLD law. Lean uses Complex.I and scalar multiplication of matrices.",
+      "hypotheses": "The generator is Hermitian and ρ is a positive semidefinite trace-one matrix. The definition requires L to be Hermitian and uses the same generator as the evolution.",
+      "nonvacuity": "Appendix E shows that the tangent of a differentiable density curve satisfies the solvability condition. The frozen upstream proof also supplies a witness with a nonzero tangent.",
+      "quantifiers": "Each candidate L is a matrix on the same finite space. The SLD predicate tests Hermiticity and the tangent equation for the already fixed state and generator.",
+      "scope_and_credit": "The SLD law is established background in Appendix E. The conjecture concerns KD reality of its solutions in the nonzero-QFI regime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When ρ is singular, the tangent has vanishing kernel compression. Equation (E.4) leaves the Hermitian part supported in the kernel free.",
+      "clause": "sld-existence",
+      "conclusion": "The explicit existential conjunct records solvability of the defining equation asserted in Appendix E and used when the paper speaks of the SLD.",
+      "definitions": "The existence conjunct uses the same IsSLD predicate as the universal part, including Hermiticity and the half-anticommutator equation.",
+      "dependencies": "The solvability discussion following (E.4) provides the independent mathematical support for the existential conjunct in Target.lean line 34.",
+      "hypotheses": "Appendix E uses differentiability and positivity of the state family. The unitary flow (6.1) supplies these for all density matrices in the frozen domain.",
+      "nonvacuity": "The existence conjunct applies also to zero-QFI inputs and prevents the universal clause from capturing an empty family of SLDs.",
+      "quantifiers": "A Hermitian SLD must exist after every admissible choice of dimension, bases, state and generator. A second conjunct ranges over each Hermitian SLD.",
+      "scope_and_credit": "Existence is background for the conjecture in the paper, which treats an SLD as available. TrureTuring refutes the universal exclusion conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lemma 6.4 covers commuting inputs through the zero-QFI guard. Appendix E makes the guarded QFI invariant under the choice of Hermitian kernel-block freedom.",
+      "clause": "nonzero-qfi-and-exclusion",
+      "conclusion": "The conclusion is the negation of KD reality of L for the very same bases. The upstream theorem proves the negation of the full target-shaped claim.",
+      "definitions": "The QFI is the trace of ρ times L squared as in (E.5) and (6.24). On these inputs the trace is real and nonnegative, so Lean takes its real part.",
+      "dependencies": "The trace definition also appears in Target.lean lines 21–23. The proof wrapper aligns its normalization with four times the upstream fisherSLD.",
+      "hypotheses": "The exclusions require the input density and KD-real pair, Hermitian SLD status, and nonzero QFI. Positive QFI and nonzero QFI agree for these inputs.",
+      "nonvacuity": "The fixed declaration supplies a faithful mixed state in dimension nine with a KD-real SLD and QFI equal to one sixth, realizing every premise of the exclusion.",
+      "quantifiers": "With the outer data fixed, the conclusion applies to every Hermitian SLD satisfying the nonzero-QFI guard. A single eligible KD-real SLD falsifies it.",
+      "scope_and_credit": "The authors give Proposition 6.5 and two restricted mixed-state cases. TrureTuring’s fixed result supplies the full mixed-state refutation cited by the proof wrapper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a912022cac821d5b8762c2b6cd9d7143656e0708d8ffa9b45c4d04afc4dac7a0",
+  "repository": "lean4human/L4H-20261210-041753-1A4E-kirkwood-dirac-real-symmetric-logarithmic-derivatives",
+  "reviewer_operation": "site-review-wP0aqV2g3j8ay2KeTwX_8DW9HgSIbMuiuQPL0Z8Tb-0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The unnumbered conjecture in §6.3 after (6.23) applies to the KD-real state and generator and excludes KD reality of an SLD whenever the QFI is nonzero. The review accounts for the finite complex domain, complementary CSCO via their joint eigenbases, the Hermitian KD-real sector, a general density operator and observable, the SLD equation and solvability, and QFI with the universal exclusion. These clauses follow Definition 5.2, the symbol before (5.9), (6.18)–(6.19), (6.1), (6.24)–(6.28), and Appendix E. The p. 45 mixed-state restatement and the hypotheses of Proposition 6.5 delimit the existing results and support retaining singular states in the conjecture’s general domain.",
+  "source_digest": "877f4b9bfab60231fe611efcb59d22f223fb47040f056da84a06c1e143eda23e",
+  "target_id": "proposition"
+}
