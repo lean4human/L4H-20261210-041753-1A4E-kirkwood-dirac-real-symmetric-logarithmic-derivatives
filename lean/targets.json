@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041753-1A4E-kirkwood-dirac-real-symmetric-logarithmic-derivatives",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 1$, let $A=(a_j)_{j=1}^d$ and $B=(b_k)_{k=1}^d$ be orthonormal bases of $\\mathbb C^d$ with $\\langle a_j,b_k\\rangle\\ne 0$ for every $j,k$. Call a Hermitian operator $C$ Kirkwood–Dirac real for these bases if every entry of its left Kirkwood–Dirac symbol\n$$\n\\widetilde Q^{\\mathrm{KD},\\ell}_{j,k}(C)\n=\\frac{\\langle a_j,Cb_k\\rangle}{\\langle a_j,b_k\\rangle}\n$$\nis real. Let $\\rho$ be a density operator, meaning $\\rho$ is positive semidefinite and $\\operatorname{Tr}(\\rho)=1$, and let $X$ be Hermitian. Assume $\\rho$ and $X$ are both Kirkwood–Dirac real for $A,B$.\n\nA symmetric logarithmic derivative of $\\rho_X(\\theta)=e^{-i\\theta X}\\rho e^{i\\theta X}$ at $\\theta=0$ is a Hermitian operator $L$ satisfying\n$$\n\\tfrac12(L\\rho+\\rho L)=i(\\rho X-X\\rho).\n$$\nThe quantum Fisher information is $I_{\\mathrm{QF}}(0)=\\operatorname{Tr}(\\rho L^2)$. The conjecture asserts that a symmetric logarithmic derivative exists and that every such $L$ with $I_{\\mathrm{QF}}(0)\\ne 0$ fails to be Kirkwood–Dirac real for the same bases.",
+          "title": "Spriet–Langrenez–Brummelhuis–De Bièvre conjecture on the Kirkwood–Dirac reality of symmetric logarithmic derivatives",
+          "value": "This asks whether the measurement attaining quantum Fisher information can belong to the same Kirkwood–Dirac-real sector as the input state and the phase generator."
+        },
+        "zh": {
+          "statement": "对任意整数 $d\\ge 1$，设 $A=(a_j)_{j=1}^d$ 和 $B=(b_k)_{k=1}^d$ 是 $\\mathbb C^d$ 的两组正交归一基，对任意 $j,k$ 均满足 $\\langle a_j,b_k\\rangle\\ne 0$。若厄米算子 $C$ 的左 Kirkwood–Dirac 符号\n$$\n\\widetilde Q^{\\mathrm{KD},\\ell}_{j,k}(C)\n=\\frac{\\langle a_j,Cb_k\\rangle}{\\langle a_j,b_k\\rangle}\n$$\n的每一项均为实数，则称 $C$ 相对于这两组基是 Kirkwood–Dirac 实的。设 $\\rho$ 是密度算子，即 $\\rho$ 半正定且 $\\operatorname{Tr}(\\rho)=1$，并设 $X$ 是厄米算子。假设 $\\rho$ 和 $X$ 相对于 $A,B$ 都是 Kirkwood–Dirac 实的。\n\n幺正演化 $\\rho_X(\\theta)=e^{-i\\theta X}\\rho e^{i\\theta X}$ 在 $\\theta=0$ 处的对称对数导数是满足\n$$\n\\tfrac12(L\\rho+\\rho L)=i(\\rho X-X\\rho)\n$$\n的厄米算子 $L$。量子费舍尔信息为 $I_{\\mathrm{QF}}(0)=\\operatorname{Tr}(\\rho L^2)$。猜想断言，对称对数导数存在，且凡满足 $I_{\\mathrm{QF}}(0)\\ne 0$ 的对称对数导数 $L$，相对于同一对基都不是 Kirkwood–Dirac 实的。",
+          "title": "Spriet–Langrenez–Brummelhuis–De Bièvre 关于对称对数导数的 Kirkwood–Dirac 实性猜想",
+          "value": "本题考察达到量子费舍尔信息的测量能否和初态及相位生成元同属一个 Kirkwood–Dirac 实扇区。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matéo Spriet",
+          "Christopher Langrenez",
+          "Raymond Brummelhuis",
+          "Stephan De Bièvre"
+        ],
+        "locator": "arXiv:2511.01996v2, §6.3, p. 43, the unnumbered conjecture immediately after (6.23) and before Lemma 6.4. The open mixed-state case is stated again on p. 45.",
+        "path": "README.md",
+        "prior_credit": "Spriet, Langrenez, Brummelhuis and De Bièvre establish the pure-state exclusion under the assumptions of Proposition 6.5 and give two restricted mixed-state cases. The fixed TrureTuring declaration refutes the full conjecture with a faithful nine-dimensional mixed state.",
+        "revision": "de54c4a8541daf110457ef952c13cc8e15423698",
+        "sha256": "877f4b9bfab60231fe611efcb59d22f223fb47040f056da84a06c1e143eda23e"
+      },
+      "state": "preparing",
+      "target_digest": "79eff63f8f3f0a4d64ccdf840224a46f8bd080f8f1726890e59c65eae68449f8"
+    }
+  }
 }
